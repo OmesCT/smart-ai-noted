@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Floor 6 — AIoT ชั้น 6 อาคารวิทยาศาสตร์ ม.แม่โจ้</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#020617;color:#e2e8f0;overflow:hidden;
+  font-family:"Sarabun","Leelawadee UI","Tahoma",sans-serif}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;overflow:hidden;background:linear-gradient(160deg,#0f172a,#14532d);
+  width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));container-type:size}
+.slide{position:absolute;inset:0;padding:5cqh 6cqw;display:none;flex-direction:column;justify-content:center;gap:2.8cqh}
+.slide.on{display:flex}
+h1{margin:0;font-size:9cqh;line-height:1.15;color:#f8fafc}
+h2{margin:0;font-size:5.6cqh;line-height:1.25;color:#f8fafc}
+h3{margin:0;font-size:3.8cqh;color:#f8fafc}
+p{margin:0;font-size:3.3cqh;line-height:1.55}
+.kicker{font-size:2.5cqh;letter-spacing:.18em;color:#86efac;text-transform:uppercase}
+.muted{color:#94a3b8}
+.accent{color:#5eead4;font-weight:700}
+.warn{color:#fbbf24;font-weight:700}
+.cards{display:grid;gap:2.2cqw}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.25);border-radius:2cqh;padding:2.6cqh 2cqw}
+.card p{font-size:3cqh;margin-top:1cqh}
+.tag{display:inline-block;font-size:2.4cqh;border-radius:1cqh;padding:.3cqh 1cqw;background:rgba(94,234,212,.15);color:#5eead4;margin-bottom:1cqh}
+.flow{display:flex;align-items:stretch;gap:.8cqw;font-size:2.9cqh}
+.flow .step{flex:1;background:rgba(255,255,255,.07);border-radius:1.6cqh;padding:2cqh 1cqw;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.8cqh}
+.flow .step b{font-size:3.2cqh;color:#5eead4}
+.flow .step small{font-size:2.3cqh;color:#94a3b8}
+.flow .arr{align-self:center;color:#5eead4;font-size:3.6cqh}
+table{border-collapse:collapse;width:100%;font-size:2.7cqh}
+th,td{padding:1.1cqh 1cqw;border-bottom:1px solid rgba(148,163,184,.22);text-align:left;vertical-align:top}
+th{color:#86efac;font-weight:700}
+td.r{text-align:right;white-space:nowrap}
+.total td{font-weight:700;color:#f8fafc;border-top:2px solid #5eead4}
+.bottom{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;
+  padding:2.2cqh 3cqw;font-size:2.3cqh;color:#64748b}
+.dots{display:flex;gap:1cqw}
+.dot{width:1.2cqh;height:1.2cqh;border-radius:50%;background:#334155}
+.dot.on{background:#5eead4}
+.navbtn{position:absolute;top:50%;transform:translateY(-50%);width:5cqh;height:9cqh;border:none;border-radius:1.4cqh;
+  background:rgba(255,255,255,.08);color:#e2e8f0;font-size:4cqh;cursor:pointer;opacity:.4}
+.navbtn:hover{opacity:1}
+.navbtn.prev{left:1cqw}.navbtn.next{right:1cqw}
+.notes{position:absolute;left:4cqw;right:4cqw;bottom:6cqh;max-height:30cqh;overflow:auto;display:none;
+  background:rgba(2,6,23,.95);border:1px solid #334155;border-radius:1.6cqh;padding:2cqh 2.4cqw;
+  font-size:2.6cqh;line-height:1.6;color:#cbd5e1;white-space:pre-line}
+.notes.on{display:block}
+@media print{.navbtn,.bottom,.notes{display:none}}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage" id="stage">
+
+  <!-- 1 ปก -->
+  <section class="slide" data-title="ปก">
+    <div class="kicker">Smart Floor 6 · AIoT</div>
+    <h1>ผู้ช่วย AI ในห้องเรียน</h1>
+    <p>นวัตกรรม AIoT สำหรับชั้น 6 อาคารวิทยาศาสตร์ มหาวิทยาลัยแม่โจ้</p>
+    <p class="muted" style="font-size:2.9cqh">โปรเจกต์แรกที่เลือกแล้ว · อัปเดตเอกสาร Handover ธันวาคม 2569</p>
+    <aside class="notes-src" hidden>
+ผมชื่อ ... (ใส่ชื่อผู้นำเสนอ) วันนี้จะเล่าโครงการ Smart Floor 6 ของชั้น 6 อาคารวิทยาศาสตร์ ซึ่งมีสามโปรเจกต์ และโปรเจกต์แรกที่เลือกแล้วคือผู้ช่วย AI ในห้องเรียน
+    </aside>
+  </section>
+
+  <!-- 2 โจทย์ -->
+  <section class="slide" data-title="โจทย์และแนวทาง">
+    <div class="kicker">โจทย์จากอาจารย์</div>
+    <h2>สร้างนวัตกรรม AIoT ที่อำนวยความสะดวกทั้งนักศึกษาและอาจารย์ ชั้น 6 อาคารวิทยาศาสตร์</h2>
+    <div class="cards c3">
+      <div class="card"><span class="tag">ส่ง</span><h3>3 โปรเจกต์</h3><p>ต้องส่งครบทั้งสามชิ้น</p></div>
+      <div class="card"><span class="tag">ระบบหลังบ้านร่วม</span><h3>Raspberry Pi + LLM + Teams</h3><p>ทั้งสามใช้ระบบเดียวกัน</p></div>
+      <div class="card"><span class="tag">แพลตฟอร์ม</span><h3>"Smart Floor 6"</h3><p>นำเสนอเป็นแพลตฟอร์มเดียว</p></div>
+    </div>
+    <div class="bottom"><div class="dots" data-dots></div><div class="hint">← → เลื่อน · N สคริปต์ · F เต็มจอ</div><div data-page></div></div>
+  </section>
+
+  <!-- 3 โปรเจกต์ 1 flow -->
+  <section class="slide" data-title="โปรเจกต์ 1: ลำดับการทำงาน">
+    <div class="kicker">โปรเจกต์ที่ 1 · เลือกแล้ว</div>
+    <h2>อัดเสียงอาจารย์ → ถอดเสียง → สรุป → อาจารย์อนุมัติ → โพสต์</h2>
+    <div class="flow">
+      <div class="step"><b>ไมค์ไร้สาย</b><small>TOA WT-5810 ช่อง XLR</small></div><div class="arr">→</div>
+      <div class="step"><b>UM2</b><small>XLR → USB</small></div><div class="arr">→</div>
+      <div class="step"><b>Raspberry Pi</b><small>อัดตามตารางหรือกดปุ่ม ตัดช่วงเงียบ 16 kHz โมโน</small></div><div class="arr">→</div>
+      <div class="step"><b>ถอดเสียงไทย</b><small>Thonburian Whisper หรือ Azure</small></div><div class="arr">→</div>
+      <div class="step"><b>LLM สรุป</b><small>หัวข้อ ศัพท์ timestamp ควิซ 5 ข้อ</small></div><div class="arr">→</div>
+      <div class="step"><b>Teams</b><small>อาจารย์อนุมัติก่อนโพสต์</small></div>
+    </div>
+    <p class="muted" style="font-size:2.9cqh">ส่วน IoT บนกล่อง Pi: ปุ่มเริ่มหรือหยุดอัด · ไฟ LED แดงบอกว่ากำลังอัด · จอ OLED แสดงสถานะ</p>
+    <div class="bottom"><div class="dots" data-dots></div><div class="hint">← → เลื่อน · N สคริปต์ · F เต็มจอ</div><div data-page></div></div>
+  </section>
+
+  <!-- 4 ระบบเสียง -->
+  <section class="slide" data-title="ระบบเสียงและวิธีต่อ">
+    <div class="kicker">ทาง B · เลือกแล้ว</div>
+    <h2>ดึงเสียงจากช่อง XLR ของตัวรับไมค์ ได้เสียงอาจารย์อย่างเดียว</h2>
+    <div class="flow">
+      <div class="step"><b>WT-5810</b><small>ตัวรับไมค์ ช่อง XLR</small></div><div class="arr">→</div>
+      <div class="step"><b>สาย XLR 2 ม.</b><small>เมีย-ผู้</small></div><div class="arr">→</div>
+      <div class="step"><b>Behringer UM2</b><small>แปลงเป็น USB</small></div><div class="arr">→</div>
+      <div class="step"><b>Raspberry Pi 5</b><small>กล่องอัดและอัปโหลด</small></div>
+    </div>
+    <div class="cards c2">
+      <div class="card"><h3>ไม่เลือกทาง A (REC OUT)</h3><p class="muted">เสียงรวมทุกช่อง เสียงจากคลิปที่เปิดผ่าน AUX 1 จะติดมาในสรุปด้วย</p></div>
+      <div class="card"><h3 class="warn">ข้อห้าม</h3><p>ปิด <span class="accent">+48V phantom power</span> บน UM2 เสมอ · ห้ามต่อจากช่องออกลำโพง</p></div>
+    </div>
+    <div class="bottom"><div class="dots" data-dots></div><div class="hint">← → เลื่อน · N สคริปต์ · F เต็มจอ</div><div data-page></div></div>
+  </section>
+
+  <!-- 5 งบ -->
+  <section class="slide" data-title="งบประมาณ">
+    <div class="kicker">งบประมาณ · ราคาสำรวจ 1 ธ.ค. 2569</div>
+    <h2>งบรวมตามเอกสาร 6,200–9,000 บาท</h2>
+    <table>
+      <tr><th>อุปกรณ์</th><th>ใช้ทำอะไร</th><th class="r">ราคาโดยประมาณ (บาท)</th></tr>
+      <tr><td>Behringer UM2</td><td>XLR → USB</td><td class="r">2,100–2,500</td></tr>
+      <tr><td>สาย XLR เมีย-ผู้ 2 ม.</td><td>ต่อ WT-5810 เข้า UM2</td><td class="r">160–380</td></tr>
+      <tr><td>Raspberry Pi 5 (4GB)</td><td>กล่องอัดและอัปโหลด</td><td class="r">2,280–4,400</td></tr>
+      <tr><td>อะแดปเตอร์ 27W USB-C</td><td>จ่ายไฟ Pi</td><td class="r">450–600</td></tr>
+      <tr><td>Active Cooler</td><td>ระบายความร้อน</td><td class="r">200–500</td></tr>
+      <tr><td>microSD SanDisk Extreme 64GB A2</td><td>OS และไฟล์เสียงชั่วคราว</td><td class="r">~850</td></tr>
+    </table>
+    <p class="muted" style="font-size:2.5cqh">ราคาขึ้นกับร้านที่ซื้อ Pi แบบชุดรวมอุปกรณ์บางร้านถูกกว่าแยกซื้อ · ตัวเลขนี้มาจากเอกสาร ยังไม่ได้เช็กซ้ำกับร้านจริง</p>
+    <div class="bottom"><div class="dots" data-dots></div><div class="hint">← → เลื่อน · N สคริปต์ · F เต็มจอ</div><div data-page></div></div>
+  </section>
+
+  <!-- 6 ตัวเลือกโปรเจกต์ 2-3 -->
+  <section class="slide" data-title="ตัวเลือกโปรเจกต์ 2 และ 3">
+    <div class="kicker">ยังไม่ได้เลือก · แนะนำ 2 ข้อแรก</div>
+    <h2>ใช้กล่อง Pi ในห้องเรียนตัวเดียวกับโปรเจกต์แรกได้</h2>
+    <div class="cards c2">
+      <div class="card"><span class="tag">แนะนำ</span><h3>1. ปุ่ม "งง" บนโต๊ะเรียน</h3><p>ปุ่มไร้สาย กดแบบไม่ระบุตัวตน จับคู่เวลาที่กดกับเนื้อหาที่ถอดเสียง บอกอาจารย์ว่าช่วงไหนคนงง</p></div>
+      <div class="card"><span class="tag">แนะนำ</span><h3>2. ห้องเรียนเตรียมพร้อมก่อนสอน</h3><p>IR สั่งแอร์และโปรเจกเตอร์ตามตาราง กล้องนับคน ปิดเองเมื่อไม่มีคน รายงานไฟที่ประหยัดเข้า Teams</p></div>
+    </div>
+    <p class="muted" style="font-size:2.7cqh">ข้อ 3–10 ในเอกสาร เช่น ป้ายหน้าห้อง ตู้ส่งงาน ตู้ยืมอุปกรณ์ คีออสถามชั้น 6 และคลังสารเคมี ยังไม่ได้เลือก</p>
+    <div class="bottom"><div class="dots" data-dots></div><div class="hint">← → เลื่อน · N สคริปต์ · F เต็มจอ</div><div data-page></div></div>
+  </section>
+
+  <!-- 7 ความปลอดภัย ความเป็นส่วนตัว -->
+  <section class="slide" data-title="ความเป็นส่วนตัวและการขออนุญาต">
+    <div class="kicker">ก่อนติดตั้งจริง</div>
+    <h2>ขออนุญาตก่อนต่อ และอัดเสียงต้องมีความยินยอม</h2>
+    <div class="cards c2">
+      <div class="card"><h3>ความยินยอม PDPA</h3><p>มีปุ่มเปิด-ปิดและไฟบอกสถานะ · เขียนเรื่องนี้ไว้ในรายงาน</p></div>
+      <div class="card"><h3>ขออนุญาตก่อนต่อ</h3><p>อุปกรณ์มีเลขครุภัณฑ์ ต้องแจ้งอาจารย์หรือเจ้าหน้าที่ก่อน ห้ามถอดสายเดิมออก</p></div>
+      <div class="card"><h3>สิทธิ์ใช้ Teams</h3><p>Graph API มักต้องให้ฝ่าย IT อนุมัติ ถ้าไม่ได้ ใช้ Workflows แทน</p></div>
+      <div class="card"><h3>อาจารย์อนุมัติก่อนโพสต์</h3><p>กันกรณี AI สรุปผิด ก่อนส่งให้นักศึกษา</p></div>
+    </div>
+    <div class="bottom"><div class="dots" data-dots></div><div class="hint">← → เลื่อน · N สคริปต์ · F เต็มจอ</div><div data-page></div></div>
+  </section>
+
+  <!-- 8 ขั้นตอนถัดไป -->
+  <section class="slide" data-title="ขั้นตอนถัดไป">
+    <div class="kicker">ขั้นตอนถัดไป</div>
+    <h2>จากเอกสาร Handover</h2>
+    <div class="cards c2" style="gap:1.4cqh">
+      <p>1. เลือกโปรเจกต์ที่ 2 และ 3</p>
+      <p>2. ขออนุญาตอาจารย์หรือเจ้าหน้าที่ก่อนต่ออุปกรณ์</p>
+      <p>3. ถามฝ่าย IT เรื่องสิทธิ์ Graph API กับ Teams</p>
+      <p>4. ซื้ออุปกรณ์ตามรายการ เทียบราคา Pi หลายร้าน</p>
+      <p>5. ทดสอบ UM2 กับโน้ตบุ๊ก อัดด้วย Audacity ปรับ gain ไม่ให้เสียงแตก</p>
+      <p>6. ย้ายไป Pi เขียนสคริปต์ Python: อัดตามตาราง ตัดช่วงเงียบ ปุ่ม/LED อัปโหลด</p>
+      <p>7. ต่อระบบถอดเสียง (Whisper) และ LLM สรุป</p>
+      <p>8. ส่งสรุปเข้า Teams ผ่าน Workflows แล้วทำแชตบอต MCP เป็นส่วนเสริม</p>
+    </div>
+    <div class="bottom"><div class="dots" data-dots></div><div class="hint">← → เลื่อน · N สคริปต์ · F เต็มจอ</div><div data-page></div></div>
+  </section>
+
+  <div class="notes" id="notesBox"></div>
+  <button class="navbtn prev" id="prevBtn" aria-label="ก่อนหน้า">‹</button>
+  <button class="navbtn next" id="nextBtn" aria-label="ถัดไป">›</button>
+</div>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage');
+  var notesBox=document.getElementById('notesBox');
+  var i=0, notesOn=false;
+  var n=slides.length;
+
+  // สร้างจุดนำทางและเลขหน้าในทุกสไลด์
+  slides.forEach(function(s){
+    var dots=s.querySelector('[data-dots]');
+    if(dots){ for(var k=0;k<n;k++){ var d=document.createElement('span'); d.className='dot'; dots.appendChild(d); } }
+  });
+
+  function show(k){
+    if(k<0||k>=n) return;
+    i=k;
+    slides.forEach(function(s,j){ s.classList.toggle('on',j===i); });
+    document.querySelectorAll('[data-dots]').forEach(function(box){
+      [].forEach.call(box.children,function(d,j){ d.classList.toggle('on',j===i); });
+    });
+    document.querySelectorAll('[data-page]').forEach(function(p){ p.textContent=(i+1)+' / '+n; });
+    var src=slides[i].querySelector('.notes-src');
+    notesBox.textContent=src?src.textContent.trim():'';
+    notesBox.classList.toggle('on',notesOn);
+    history.replaceState(null,'','#'+(i+1));
+  }
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ show(i+1); e.preventDefault(); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ show(i-1); e.preventDefault(); }
+    else if(e.key==='n'||e.key==='N'){ notesOn=!notesOn; notesBox.classList.toggle('on',notesOn); }
+    else if(e.key==='f'||e.key==='F'){
+      if(!document.fullscreenElement){ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); }
+      else { document.exitFullscreen&&document.exitFullscreen(); }
+    }
+  });
+  document.getElementById('prevBtn').onclick=function(){ show(i-1); };
+  document.getElementById('nextBtn').onclick=function(){ show(i+1); };
+  stage.addEventListener('click',function(e){
+    if(e.target.closest('button')) return;
+    show(i+1);
+  });
+
+  function fromHash(){
+    var k=parseInt((location.hash||'#1').slice(1),10);
+    show(isNaN(k)?0:k-1);
+  }
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
